@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gracias a Ti</title>
+  <title>Mi Niña Bonita</title>
 
   <style>
     * {
@@ -15,52 +15,49 @@
       min-height: 100vh;
       font-family: "Segoe UI", Arial, sans-serif;
       overflow: hidden;
-      color: white;
+      color: #fff;
       text-align: center;
       background:
-        radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.25), transparent 24%),
-        radial-gradient(circle at 80% 20%, rgba(255, 121, 198, 0.20), transparent 30%),
-        linear-gradient(135deg, #12001f 0%, #3d0b42 45%, #8e1b5a 100%);
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,0.28), transparent 22%),
+        radial-gradient(circle at 85% 18%, rgba(255,190,220,0.24), transparent 30%),
+        linear-gradient(135deg, #0d0221 0%, #321047 45%, #a51f62 100%);
     }
 
-    .fondo-estrellas {
+    .estrellas {
       position: fixed;
       inset: 0;
-      background-image:
-        radial-gradient(circle, rgba(255,255,255,0.9) 1px, transparent 1.5px),
-        radial-gradient(circle, rgba(255,255,255,0.6) 1px, transparent 1.5px);
-      background-size: 55px 55px, 90px 90px;
-      background-position: 0 0, 30px 20px;
-      opacity: 0.45;
-      animation: moverEstrellas 18s linear infinite;
       z-index: 0;
+      opacity: 0.45;
+      background-image:
+        radial-gradient(circle, rgba(255,255,255,0.95) 1px, transparent 1.6px),
+        radial-gradient(circle, rgba(255,255,255,0.55) 1px, transparent 1.6px);
+      background-size: 55px 55px, 95px 95px;
+      background-position: 0 0, 35px 25px;
+      animation: moverEstrellas 20s linear infinite;
     }
 
     .luna {
       position: fixed;
-      top: 45px;
-      right: 42px;
+      top: 38px;
+      right: 35px;
       width: 95px;
       height: 95px;
       border-radius: 50%;
-      background:
-        radial-gradient(circle at 35% 35%, #fff8d8, #ffdca8 55%, #d99861);
-      box-shadow: 0 0 45px rgba(255, 220, 168, 0.75);
+      background: radial-gradient(circle at 35% 35%, #fff8da, #ffd9a3 58%, #c98d65);
+      box-shadow: 0 0 45px rgba(255, 222, 178, 0.82);
       z-index: 1;
     }
 
-    .luna::after {
-      content: "";
-      position: absolute;
-      top: 18px;
-      left: 22px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: rgba(150, 90, 80, 0.18);
-      box-shadow:
-        32px 15px 0 rgba(150, 90, 80, 0.12),
-        15px 42px 0 rgba(150, 90, 80, 0.10);
+    .aurora {
+      position: fixed;
+      inset: -80px;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(255, 64, 129, 0.28), transparent 35%),
+        radial-gradient(circle at 80% 75%, rgba(255, 193, 7, 0.18), transparent 35%),
+        radial-gradient(circle at 50% 10%, rgba(173, 90, 255, 0.25), transparent 40%);
+      filter: blur(10px);
+      animation: aurora 8s ease-in-out infinite alternate;
     }
 
     .inicio {
@@ -72,42 +69,42 @@
       justify-content: center;
       padding: 24px;
       background:
-        radial-gradient(circle at top, rgba(255,255,255,0.22), transparent 35%),
-        linear-gradient(135deg, #21002f, #6a1552, #d33f7f);
+        radial-gradient(circle at top, rgba(255,255,255,0.25), transparent 35%),
+        linear-gradient(135deg, #190020, #6b164e, #e04485);
       transition: opacity 0.8s ease, transform 0.8s ease;
     }
 
     .inicio.ocultar {
       opacity: 0;
-      transform: scale(1.04);
+      transform: scale(1.05);
       pointer-events: none;
     }
 
     .caja-inicio,
     .tarjeta {
       width: 100%;
-      max-width: 480px;
-      padding: 34px 25px;
-      border-radius: 34px;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      backdrop-filter: blur(16px);
+      max-width: 500px;
+      padding: 34px 24px;
+      border-radius: 36px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      backdrop-filter: blur(17px);
       box-shadow:
-        0 30px 80px rgba(0, 0, 0, 0.45),
-        inset 0 0 25px rgba(255, 255, 255, 0.12);
+        0 30px 85px rgba(0,0,0,0.48),
+        inset 0 0 28px rgba(255,255,255,0.12);
     }
 
     .caja-inicio h1 {
       margin: 0 0 14px;
       font-size: 38px;
-      text-shadow: 0 4px 18px rgba(0,0,0,0.35);
+      text-shadow: 0 4px 18px rgba(0,0,0,0.4);
     }
 
     .caja-inicio p {
       margin: 0;
       font-size: 18px;
       line-height: 1.6;
-      color: #ffe6f2;
+      color: #ffe5f1;
     }
 
     button {
@@ -115,18 +112,18 @@
       padding: 16px 36px;
       border: none;
       border-radius: 40px;
-      background: linear-gradient(135deg, #ffffff, #ffd1e8);
-      color: #9e1457;
+      background: linear-gradient(135deg, #ffffff, #ffd4e9);
+      color: #a01459;
       font-size: 18px;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 16px 35px rgba(0,0,0,0.35);
       transition: 0.3s;
     }
 
     button:hover {
       transform: translateY(-3px) scale(1.04);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.45);
     }
 
     .contenido {
@@ -148,151 +145,264 @@
     .tarjeta::before {
       content: "";
       position: absolute;
-      inset: -70px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.22), transparent 24%),
-        radial-gradient(circle at 80% 10%, rgba(255,167,210,0.30), transparent 28%),
-        radial-gradient(circle at 50% 100%, rgba(255,215,230,0.22), transparent 30%);
+      inset: -90px;
       z-index: -1;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255,255,255,0.24), transparent 25%),
+        radial-gradient(circle at 80% 5%, rgba(255,197,222,0.35), transparent 30%),
+        radial-gradient(circle at 50% 100%, rgba(255,255,255,0.16), transparent 35%);
     }
 
     h2 {
-      font-size: 36px;
-      margin: 0 0 7px;
-      text-shadow: 0 4px 16px rgba(0,0,0,0.35);
+      margin: 0 0 6px;
+      font-size: 35px;
+      text-shadow: 0 4px 16px rgba(0,0,0,0.42);
     }
 
     .subtitulo {
-      margin: 0 0 10px;
-      color: #ffe4f2;
+      margin: 0;
+      color: #ffe2ef;
       font-size: 17px;
     }
 
-    .zona-flor {
-      width: 300px;
-      height: 360px;
-      margin: 0 auto;
+    .escena {
+      width: 330px;
+      height: 365px;
+      margin: 10px auto 0;
       position: relative;
     }
 
     .flor {
       position: absolute;
-      width: 210px;
-      height: 210px;
-      left: 45px;
-      top: 18px;
-      animation: respirar 3.2s infinite ease-in-out;
-      filter: drop-shadow(0 24px 18px rgba(0,0,0,0.32));
+      width: 160px;
+      height: 160px;
+      filter: drop-shadow(0 20px 16px rgba(0,0,0,0.32));
+      animation: respirar 3.4s infinite ease-in-out;
+    }
+
+    .flor.izquierda {
+      left: 18px;
+      top: 38px;
+      transform-origin: center bottom;
+    }
+
+    .flor.derecha {
+      right: 18px;
+      top: 48px;
+      transform-origin: center bottom;
+      animation-delay: 0.5s;
     }
 
     .petalo {
       position: absolute;
-      width: 78px;
-      height: 128px;
-      left: 66px;
+      width: 62px;
+      height: 102px;
+      left: 49px;
       top: 0;
-      background:
-        radial-gradient(circle at 35% 20%, rgba(255,255,255,0.9), transparent 22%),
-        linear-gradient(180deg, #ffd5ea 0%, #ff5ba7 50%, #be145e 100%);
       border-radius: 90% 90% 45% 45%;
-      transform-origin: 39px 105px;
+      transform-origin: 31px 84px;
+      background:
+        radial-gradient(circle at 35% 18%, rgba(255,255,255,0.86), transparent 22%),
+        linear-gradient(180deg, #ffd4e8 0%, #ff5ba7 55%, #b91564 100%);
       box-shadow:
-        inset 0 10px 16px rgba(255,255,255,0.36),
-        0 9px 16px rgba(0,0,0,0.18);
+        inset 0 8px 14px rgba(255,255,255,0.32),
+        0 8px 14px rgba(0,0,0,0.16);
+    }
+
+    .flor.derecha .petalo {
+      background:
+        radial-gradient(circle at 35% 18%, rgba(255,255,255,0.88), transparent 22%),
+        linear-gradient(180deg, #fff0a8 0%, #ffd21f 55%, #e89700 100%);
     }
 
     .petalo:nth-child(1) { transform: rotate(0deg); }
-    .petalo:nth-child(2) { transform: rotate(40deg); }
-    .petalo:nth-child(3) { transform: rotate(80deg); }
-    .petalo:nth-child(4) { transform: rotate(120deg); }
-    .petalo:nth-child(5) { transform: rotate(160deg); }
-    .petalo:nth-child(6) { transform: rotate(200deg); }
-    .petalo:nth-child(7) { transform: rotate(240deg); }
-    .petalo:nth-child(8) { transform: rotate(280deg); }
-    .petalo:nth-child(9) { transform: rotate(320deg); }
+    .petalo:nth-child(2) { transform: rotate(45deg); }
+    .petalo:nth-child(3) { transform: rotate(90deg); }
+    .petalo:nth-child(4) { transform: rotate(135deg); }
+    .petalo:nth-child(5) { transform: rotate(180deg); }
+    .petalo:nth-child(6) { transform: rotate(225deg); }
+    .petalo:nth-child(7) { transform: rotate(270deg); }
+    .petalo:nth-child(8) { transform: rotate(315deg); }
 
     .centro {
       position: absolute;
-      width: 70px;
-      height: 70px;
-      left: 70px;
-      top: 88px;
+      width: 55px;
+      height: 55px;
+      left: 53px;
+      top: 68px;
       border-radius: 50%;
       z-index: 5;
-      background: radial-gradient(circle, #fff7a8, #ffbb33, #b86b00);
-      box-shadow:
-        0 0 30px rgba(255, 210, 90, 0.95),
-        inset 0 0 10px rgba(255,255,255,0.45);
+      background: radial-gradient(circle, #fff7a9, #ffbe33, #9a5a00);
+      box-shadow: 0 0 26px rgba(255,210,90,0.95);
     }
 
     .tallo {
       position: absolute;
-      width: 14px;
-      height: 165px;
-      left: 143px;
-      top: 190px;
+      width: 12px;
+      height: 170px;
+      top: 158px;
       border-radius: 20px;
-      background: linear-gradient(180deg, #7df08b, #178b34);
+      background: linear-gradient(180deg, #7df08b, #168b34);
+      box-shadow: inset 3px 0 6px rgba(255,255,255,0.32);
       z-index: -1;
-      box-shadow: inset 3px 0 6px rgba(255,255,255,0.35);
+    }
+
+    .tallo.izq {
+      left: 94px;
+      transform: rotate(9deg);
+    }
+
+    .tallo.der {
+      right: 94px;
+      transform: rotate(-9deg);
     }
 
     .hoja {
       position: absolute;
-      width: 92px;
-      height: 48px;
-      top: 270px;
+      width: 75px;
+      height: 38px;
+      top: 238px;
       background:
-        radial-gradient(circle at 35% 35%, rgba(255,255,255,0.45), transparent 25%),
-        linear-gradient(135deg, #86f58b, #178b34);
-      border-radius: 100px 0 100px 0;
-      box-shadow: 0 10px 18px rgba(0,0,0,0.2);
+        radial-gradient(circle at 35% 35%, rgba(255,255,255,0.44), transparent 25%),
+        linear-gradient(135deg, #86f58b, #168b34);
+      border-radius: 80px 0 80px 0;
+      box-shadow: 0 10px 18px rgba(0,0,0,0.22);
     }
 
-    .hoja.izquierda {
-      left: 48px;
-      transform: rotate(-30deg);
+    .hoja.izq {
+      left: 42px;
+      transform: rotate(-25deg);
     }
 
-    .hoja.derecha {
-      right: 48px;
+    .hoja.der {
+      right: 42px;
       transform: rotate(205deg);
     }
 
+    .gato {
+      position: absolute;
+      left: 117px;
+      bottom: 28px;
+      width: 96px;
+      height: 86px;
+      animation: gatoRespira 2.8s infinite ease-in-out;
+      filter: drop-shadow(0 15px 12px rgba(0,0,0,0.28));
+    }
+
+    .cara {
+      position: absolute;
+      width: 86px;
+      height: 72px;
+      left: 5px;
+      top: 14px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #fff2df, #f4b67e);
+      border: 2px solid rgba(255,255,255,0.65);
+    }
+
+    .oreja {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      top: 3px;
+      background: #f4b67e;
+      border-radius: 8px 24px 8px 8px;
+      transform: rotate(45deg);
+      z-index: -1;
+    }
+
+    .oreja.izq {
+      left: 10px;
+    }
+
+    .oreja.der {
+      right: 10px;
+      transform: rotate(45deg) scaleX(-1);
+    }
+
+    .ojo {
+      position: absolute;
+      width: 9px;
+      height: 13px;
+      top: 38px;
+      border-radius: 50%;
+      background: #382112;
+      animation: parpadear 4s infinite;
+    }
+
+    .ojo.izq {
+      left: 28px;
+    }
+
+    .ojo.der {
+      right: 28px;
+    }
+
+    .nariz {
+      position: absolute;
+      width: 12px;
+      height: 9px;
+      left: 37px;
+      top: 51px;
+      border-radius: 50%;
+      background: #e06180;
+    }
+
+    .boca {
+      position: absolute;
+      left: 36px;
+      top: 58px;
+      width: 15px;
+      height: 8px;
+      border-bottom: 2px solid #8b4a3a;
+      border-radius: 50%;
+    }
+
+    .bigote {
+      position: absolute;
+      width: 28px;
+      height: 1.5px;
+      background: rgba(70,40,25,0.75);
+      top: 54px;
+    }
+
+    .bigote.b1 { left: 4px; transform: rotate(8deg); }
+    .bigote.b2 { left: 4px; top: 61px; transform: rotate(-8deg); }
+    .bigote.b3 { right: 4px; transform: rotate(-8deg); }
+    .bigote.b4 { right: 4px; top: 61px; transform: rotate(8deg); }
+
+    .corona {
+      position: absolute;
+      left: 33px;
+      top: -16px;
+      font-size: 28px;
+      animation: brilloCorona 1.8s infinite alternate;
+    }
+
     .mensaje-principal {
-      margin: 8px 0 8px;
+      margin: 8px 0;
       font-size: 23px;
       font-weight: 900;
       line-height: 1.45;
       color: #fff3fa;
-      text-shadow: 0 4px 16px rgba(0,0,0,0.38);
+      text-shadow: 0 4px 16px rgba(0,0,0,0.42);
     }
 
     .mensaje-secundario {
       margin: 0;
       font-size: 17px;
       line-height: 1.6;
-      color: #ffe1ef;
+      color: #ffe2ef;
     }
 
     .nota {
       margin-top: 13px;
-      color: #ffd8ea;
+      color: #ffd6ea;
       opacity: 0.86;
       font-size: 13px;
     }
 
-    .petalo-caida {
-      position: absolute;
-      top: -60px;
-      z-index: 4;
-      font-size: 30px;
-      animation: caer 9s linear infinite;
-      opacity: 0.86;
-      pointer-events: none;
-    }
-
-    .corazon {
+    .flotante {
       position: fixed;
       bottom: -60px;
       z-index: 3;
@@ -302,12 +412,22 @@
       pointer-events: none;
     }
 
+    .petalo-caida {
+      position: fixed;
+      top: -60px;
+      z-index: 4;
+      font-size: 30px;
+      animation: caer 10s linear infinite;
+      opacity: 0.86;
+      pointer-events: none;
+    }
+
     .particula {
       position: fixed;
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.88);
+      background: rgba(255,255,255,0.9);
       box-shadow: 0 0 14px rgba(255,255,255,0.95);
       z-index: 2;
       animation: chispa 6s linear infinite;
@@ -341,17 +461,32 @@
       }
     }
 
-    @keyframes caer {
-      0% {
-        transform: translateY(-10vh) translateX(0) rotate(0deg);
-        opacity: 0;
+    @keyframes gatoRespira {
+      0%, 100% {
+        transform: translateY(0) scale(1);
       }
-      15% {
-        opacity: 1;
+      50% {
+        transform: translateY(-6px) scale(1.03);
       }
-      100% {
-        transform: translateY(110vh) translateX(60px) rotate(360deg);
-        opacity: 0;
+    }
+
+    @keyframes parpadear {
+      0%, 92%, 100% {
+        transform: scaleY(1);
+      }
+      95% {
+        transform: scaleY(0.1);
+      }
+    }
+
+    @keyframes brilloCorona {
+      from {
+        transform: translateY(0) rotate(-6deg);
+        filter: drop-shadow(0 0 4px rgba(255,255,255,0.4));
+      }
+      to {
+        transform: translateY(-3px) rotate(6deg);
+        filter: drop-shadow(0 0 12px rgba(255,230,120,0.9));
       }
     }
 
@@ -365,6 +500,20 @@
       }
       100% {
         transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes caer {
+      0% {
+        transform: translateY(-10vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(112vh) translateX(70px) rotate(360deg);
         opacity: 0;
       }
     }
@@ -385,10 +534,21 @@
 
     @keyframes moverEstrellas {
       from {
-        background-position: 0 0, 30px 20px;
+        background-position: 0 0, 35px 25px;
       }
       to {
-        background-position: 120px 120px, 180px 140px;
+        background-position: 120px 120px, 185px 145px;
+      }
+    }
+
+    @keyframes aurora {
+      from {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.75;
+      }
+      to {
+        transform: scale(1.08) rotate(3deg);
+        opacity: 1;
       }
     }
 
@@ -396,24 +556,24 @@
       .luna {
         width: 72px;
         height: 72px;
-        top: 28px;
-        right: 22px;
+        top: 24px;
+        right: 20px;
       }
 
       .caja-inicio,
       .tarjeta {
         max-width: 94vw;
-        padding: 28px 18px;
+        padding: 27px 18px;
       }
 
       h2 {
         font-size: 31px;
       }
 
-      .zona-flor {
+      .escena {
         transform: scale(0.92);
-        margin-top: -15px;
-        margin-bottom: -22px;
+        margin-top: -12px;
+        margin-bottom: -20px;
       }
 
       .mensaje-principal {
@@ -425,7 +585,8 @@
 
 <body>
 
-  <div class="fondo-estrellas"></div>
+  <div class="estrellas"></div>
+  <div class="aurora"></div>
   <div class="luna"></div>
 
   <div class="particula" style="left: 10%; animation-delay: 0s;"></div>
@@ -437,10 +598,10 @@
 
   <div class="inicio" id="inicio">
     <div class="caja-inicio">
-      <h1>💖 Tienes un detalle especial 💖</h1>
+      <h1>🐱💐 Tienes un regalo especial 💐🐱</h1>
       <p>
-        Hay una flor esperando por ti, con una canción que dice mucho:
-        gracias por estar, gracias por llegar, gracias por todo.
+        Dos flores, un gatito y una canción bonita esperan por ti.
+        Abre este detalle preparado con mucho cariño.
       </p>
       <button onclick="abrirRegalo()">Abrir regalo</button>
     </div>
@@ -448,12 +609,12 @@
 
   <main class="contenido" id="contenido">
     <section class="tarjeta">
-      <h2>🌹 Gracias a ti 🌹</h2>
-      <p class="subtitulo">Una flor, una canción y un mensaje especial</p>
+      <h2>💖 Mi niña bonita 💖</h2>
+      <p class="subtitulo">Dos flores, un gatito y una canción especial</p>
 
-      <div class="zona-flor">
-        <div class="flor">
-          <div class="petalo"></div>
+      <div class="escena">
+
+        <div class="flor izquierda">
           <div class="petalo"></div>
           <div class="petalo"></div>
           <div class="petalo"></div>
@@ -465,19 +626,49 @@
           <div class="centro"></div>
         </div>
 
-        <div class="tallo"></div>
-        <div class="hoja izquierda"></div>
-        <div class="hoja derecha"></div>
+        <div class="flor derecha">
+          <div class="petalo"></div>
+          <div class="petalo"></div>
+          <div class="petalo"></div>
+          <div class="petalo"></div>
+          <div class="petalo"></div>
+          <div class="petalo"></div>
+          <div class="petalo"></div>
+          <div class="petalo"></div>
+          <div class="centro"></div>
+        </div>
+
+        <div class="tallo izq"></div>
+        <div class="tallo der"></div>
+        <div class="hoja izq"></div>
+        <div class="hoja der"></div>
+
+        <div class="gato">
+          <div class="corona">✨</div>
+          <div class="oreja izq"></div>
+          <div class="oreja der"></div>
+          <div class="cara">
+            <div class="ojo izq"></div>
+            <div class="ojo der"></div>
+            <div class="nariz"></div>
+            <div class="boca"></div>
+            <div class="bigote b1"></div>
+            <div class="bigote b2"></div>
+            <div class="bigote b3"></div>
+            <div class="bigote b4"></div>
+          </div>
+        </div>
+
       </div>
 
       <p class="mensaje-principal">
-        Gracias a ti aprendí<br>
-        que los detalles también abrazan 💗
+        Para una persona bonita,<br>
+        especial y única 💗
       </p>
 
       <p class="mensaje-secundario">
-        Esta flor digital es para recordarte que tu presencia puede iluminar
-        un día completo y quedarse en el corazón.
+        Que estas flores y esta canción te recuerden que mereces sonreír,
+        sentirte querida y recibir cosas bonitas todos los días.
       </p>
 
       <p class="nota">
@@ -495,11 +686,11 @@
   <div class="petalo-caida" style="left: 72%; animation-delay: 2s;">🌸</div>
   <div class="petalo-caida" style="left: 90%; animation-delay: 5s;">🌺</div>
 
-  <div class="corazon" style="left: 12%; animation-delay: 0s;">💖</div>
-  <div class="corazon" style="left: 33%; animation-delay: 2s;">✨</div>
-  <div class="corazon" style="left: 52%; animation-delay: 4s;">💗</div>
-  <div class="corazon" style="left: 75%; animation-delay: 1s;">💕</div>
-  <div class="corazon" style="left: 88%; animation-delay: 3s;">🌹</div>
+  <div class="flotante" style="left: 12%; animation-delay: 0s;">💖</div>
+  <div class="flotante" style="left: 28%; animation-delay: 2s;">✨</div>
+  <div class="flotante" style="left: 46%; animation-delay: 4s;">🐱</div>
+  <div class="flotante" style="left: 65%; animation-delay: 1s;">💗</div>
+  <div class="flotante" style="left: 82%; animation-delay: 3s;">💕</div>
 
   <script>
     function abrirRegalo() {
@@ -517,8 +708,8 @@
         <iframe
           width="1"
           height="1"
-          src="https://www.youtube.com/embed/oLRCTJhkjoU?autoplay=1&loop=1&playlist=oLRCTJhkjoU"
-          title="Wisin & Yandel - Gracias A Ti"
+          src="https://www.youtube.com/embed/Oe1fRwgGu5E?autoplay=1&loop=1&playlist=Oe1fRwgGu5E"
+          title="Chino & Nacho - Niña Bonita"
           frameborder="0"
           allow="autoplay; encrypted-media">
         </iframe>
